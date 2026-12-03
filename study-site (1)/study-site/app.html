@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wakanyenje Study</title>
+  <link rel="stylesheet" href="app.css?v=3">
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="brand">Wakanyenje<span>.</span></div>
+    <nav id="nav">
+      <button data-tab="overview" class="active">📊 <span>Overview</span></button>
+      <button data-tab="timer">⏱️ <span>Focus Timer</span></button>
+      <button data-tab="tasks">✅ <span>Tasks</span></button>
+      <button data-tab="notes">📝 <span>Notes</span></button>
+      <button data-tab="cards">🃏 <span>Flashcards</span></button>
+      <button data-tab="timetable">🗓️ <span>Timetable</span></button>
+    </nav>
+    <div class="side-foot">
+      <div class="who">👤 <strong id="whoName"></strong></div>
+      <button id="logoutBtn" class="ghost">Log out</button>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div id="toast" class="toast" hidden></div>
+
+    <!-- OVERVIEW -->
+    <section id="tab-overview" class="tab">
+      <h1 id="greeting"></h1>
+      <p class="sub" id="quote"></p>
+
+      <div class="stats">
+        <div class="stat"><span>Studied today</span><strong id="sToday">0m</strong></div>
+        <div class="stat"><span>Day streak 🔥</span><strong id="sStreak">0</strong></div>
+        <div class="stat"><span>All-time focus</span><strong id="sTotal">0h</strong></div>
+        <div class="stat"><span>Tasks pending</span><strong id="sPending">0</strong></div>
+      </div>
+
+      <div class="grid2">
+        <div class="panel">
+          <h3>Daily goal</h3>
+          <div class="goalbar"><span id="goalFill"></span></div>
+          <p class="muted" id="goalText"></p>
+          <label class="inline">Goal (minutes)
+            <input id="goalInput" type="number" min="10" max="720" step="10">
+          </label>
+        </div>
+        <div class="panel">
+          <h3>Last 7 days</h3>
+          <div class="chart" id="weekChart"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Coming up</h3>
+        <ul class="list" id="upcoming"></ul>
+      </div>
+    </section>
+
+    <!-- TIMER -->
+    <section id="tab-timer" class="tab" hidden>
+      <h1>Focus Timer</h1>
+      <p class="sub">Study in focused blocks, then take a break. Finished focus sessions are logged automatically.</p>
+      <div class="panel center">
+        <div class="modes" id="modes">
+          <button data-mode="focus" data-min="25" class="active">Focus 25</button>
+          <button data-mode="short" data-min="5">Short break 5</button>
+          <button data-mode="long" data-min="15">Long break 15</button>
+        </div>
+        <div class="clock" id="clock">25:00</div>
+        <div class="row">
+          <input id="timerSubject" list="subjectList" placeholder="Subject (e.g. Mathematics)">
+          <label class="inline">Minutes <input id="customMin" type="number" min="1" max="180" value="25"></label>
+        </div>
+        <div class="row">
+          <button class="btn" id="startBtn">Start</button>
+          <button class="ghost" id="resetBtn">Reset</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Log study time manually</h3>
+        <form id="manualForm" class="row">
+          <input id="manualSubject" list="subjectList" placeholder="Subject" required>
+          <input id="manualMin" type="number" min="1" max="600" placeholder="Minutes" required>
+          <button class="btn small" type="submit">Add</button>
+        </form>
+      </div>
+      <div class="panel">
+        <h3>Time by subject</h3>
+        <div id="subjectBars"></div>
+      </div>
+    </section>
+
+    <!-- TASKS -->
+    <section id="tab-tasks" class="tab" hidden>
+      <h1>Tasks &amp; Assignments</h1>
+      <form id="taskForm" class="panel formgrid">
+        <input id="taskTitle" placeholder="What do you need to do?" required>
+        <input id="taskSubject" list="subjectList" placeholder="Subject">
+        <input id="taskDue" type="date">
+        <select id="taskPriority">
+          <option value="1">Low</option><option value="2" selected>Medium</option><option value="3">High</option>
+        </select>
+        <button class="btn small" type="submit">Add task</button>
+      </form>
+      <div class="filters" id="taskFilters">
+        <button data-f="pending" class="active">Pending</button>
+        <button data-f="done">Done</button>
+        <button data-f="all">All</button>
+      </div>
+      <ul class="list" id="taskList"></ul>
+    </section>
+
+    <!-- NOTES -->
+    <section id="tab-notes" class="tab" hidden>
+      <h1>Notes</h1>
+      <div class="notes">
+        <div class="notes-side">
+          <button class="btn small" id="newNote">+ New note</button>
+          <input id="noteSearch" placeholder="Search notes…">
+          <ul class="list" id="noteList"></ul>
+        </div>
+        <div class="notes-edit panel" id="noteEditor">
+          <p class="muted" id="noteEmpty">Select a note or create a new one.</p>
+          <div id="noteFields" hidden>
+            <input id="noteTitle" placeholder="Title">
+            <input id="noteSubject" list="subjectList" placeholder="Subject">
+            <textarea id="noteBody" placeholder="Write your notes here…"></textarea>
+            <div class="row between">
+              <small class="muted" id="noteStamp"></small>
+              <button class="ghost danger" id="noteDelete">Delete note</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLASHCARDS -->
+    <section id="tab-cards" class="tab" hidden>
+      <h1>Flashcards</h1>
+      <div id="cardsRoot"></div>
+    </section>
+
+    <!-- TIMETABLE -->
+    <section id="tab-timetable" class="tab" hidden>
+      <h1>Weekly Timetable</h1>
+      <form id="ttForm" class="panel formgrid">
+        <select id="ttDay">
+          <option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option>
+          <option>Fri</option><option>Sat</option><option>Sun</option>
+        </select>
+        <input id="ttTime" type="time" required>
+        <input id="ttSubject" list="subjectList" placeholder="Subject / activity" required>
+        <input id="ttNote" placeholder="Room or note (optional)">
+        <button class="btn small" type="submit">Add</button>
+      </form>
+      <div class="week" id="weekGrid"></div>
+    </section>
+  </main>
+</div>
+
+<datalist id="subjectList">
+  <option>Mathematics</option><option>English</option><option>Kiswahili</option>
+  <option>Biology</option><option>Chemistry</option><option>Physics</option>
+  <option>History</option><option>Geography</option><option>CRE</option>
+  <option>Business Studies</option><option>Computer Studies</option>
+</datalist>
+
+<script src="app.js?v=3"></script>
+</body>
+</html>

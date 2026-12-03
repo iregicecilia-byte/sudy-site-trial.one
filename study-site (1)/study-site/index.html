@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wakanyenje Study – Log in</title>
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <main class="wrap">
+    <div class="card">
+      <div class="brand">Wakanyenje<span>.</span></div>
+      <div id="flash" class="flash" hidden role="alert"></div>
+
+      <!-- LOGIN -->
+      <section id="view-login">
+        <h1>Welcome back, scholar</h1>
+        <p class="sub">Log in to pick up your studies.</p>
+        <form id="loginForm" novalidate>
+          <label for="l-id">Username or email</label>
+          <input id="l-id" type="text" autocomplete="username" required>
+          <label for="l-pw">Password</label>
+          <div class="pw">
+            <input id="l-pw" type="password" autocomplete="current-password" required>
+            <button type="button" class="toggle" data-toggle="l-pw">Show</button>
+          </div>
+          <button class="btn" type="submit">Log in</button>
+        </form>
+        <p class="alt">New here? <a href="#" data-go="register">Create an account</a></p>
+      </section>
+
+      <!-- REGISTER -->
+      <section id="view-register" hidden>
+        <h1>Join Wakanyenje Study</h1>
+        <p class="sub">Timer, tasks, notes, flashcards and a timetable, all in one place.</p>
+        <form id="registerForm" novalidate>
+          <label for="r-user">Username</label>
+          <input id="r-user" type="text" autocomplete="username" required>
+          <label for="r-email">Email</label>
+          <input id="r-email" type="email" autocomplete="email" required>
+          <label for="r-pw">Password</label>
+          <div class="pw">
+            <input id="r-pw" type="password" autocomplete="new-password" required>
+            <button type="button" class="toggle" data-toggle="r-pw">Show</button>
+          </div>
+          <div class="meter"><span id="meterBar"></span></div>
+          <small id="meterText" class="hint">Use 8+ characters with letters, numbers and symbols.</small>
+          <label for="r-confirm">Confirm password</label>
+          <input id="r-confirm" type="password" autocomplete="new-password" required>
+          <button class="btn" type="submit">Sign up</button>
+        </form>
+        <p class="alt">Already have an account? <a href="#" data-go="login">Log in</a></p>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="script.js?v=3"></script>
+</body>
+</html>
